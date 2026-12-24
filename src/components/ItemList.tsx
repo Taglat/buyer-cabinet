@@ -4,8 +4,8 @@ import type { MissingItem } from '../scenario'
 import type { OrderItem } from '../types'
 
 const MISSING: Record<MissingItem, { title: string; price: string }> = {
-  waiting: { title: 'Ждёт подбора', price: 'Появятся после подбора' },
-  searching: { title: 'Ещё подбираем товар', price: 'Появятся, когда найдём товар' },
+  waiting: { title: 'Ждёт подбора', price: 'Цена и срок появятся после подбора' },
+  searching: { title: 'Ещё подбираем товар', price: 'Цена и срок появятся, когда найдём товар' },
   notFound: { title: 'Товар не найден', price: 'Не входит в заказ и сумму' },
 }
 
@@ -84,7 +84,7 @@ function ItemRow({ item, missing }: { item: OrderItem; missing: { title: string;
           </>
         ) : (
           <div className="col-span-2 lg:col-span-3 lg:pl-4">
-            <dt className="text-sm text-muted lg:sr-only">Цена и срок</dt>
+            <dt className="sr-only">Предложение</dt>
             <dd className="text-pretty text-muted">{missing.price}</dd>
           </div>
         )}

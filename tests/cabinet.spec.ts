@@ -24,6 +24,7 @@ test('исходное состояние: 9 из 10 подобрано, ито�
 
   const pending = page.getByTestId('item-10')
   await expect(pending).toContainText('Ещё подбираем товар')
+  await expect(pending).toContainText('Цена и срок появятся, когда найдём товар')
   await expect(pending).not.toContainText('₽')
 })
 
