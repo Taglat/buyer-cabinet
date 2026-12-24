@@ -1,0 +1,11 @@
+node_modules
+dist
+test-results
+playwright-report
+# Исходные материалы работодателя в репозиторий не выкладываем
+materials
+.claude
+.env*
+# Личный план работы
+PLAN.md
+*.tmp.mjs
