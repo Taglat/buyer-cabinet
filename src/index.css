@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Golos Text Variable', system-ui, sans-serif;
+  --color-ink: #1d2b33;
+  --color-muted: #556570;
+  --color-line: #d5dde1;
+  --color-page: #edf1f3;
+  /* Терракотовый: цвет труб для наружной канализации, то есть самого товара */
+  --color-pipe: #b5481b;
+  --color-pipe-dark: #943812;
+  --color-pipe-soft: #fbeee7;
+  --color-done: #24704f;
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-main,
+  .btn-plain {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 text-center font-semibold;
+  }
+  .btn-main {
+    @apply bg-pipe text-white hover:bg-pipe-dark;
+  }
+  .btn-plain {
+    @apply border border-ink/40 bg-white hover:border-ink;
+  }
+  .panel {
+    @apply rounded-2xl bg-white p-5 sm:p-6;
+  }
+}
+
+/* Текущий участок трубы заполнен наполовину */
+.pipe-active {
+  background: linear-gradient(to bottom, var(--color-pipe) 50%, #efc3ae 50%);
+}
+@media (min-width: 48rem) {
+  .pipe-active {
+    background: linear-gradient(to right, var(--color-pipe) 50%, #efc3ae 50%);
+  }
+}
